@@ -1,0 +1,429 @@
+{
+  "@@locale": "en",
+  "appTitle": "LikhLo",
+  "tagline": "Your simple money notebook",
+  "onbWelcomeTitle": "Welcome",
+  "onbWelcomeBody": "A simple place to write down money you lent or borrowed.",
+  "onbTrackTitle": "Know who owes whom",
+  "onbTrackBody": "Add a person, then write down every amount you gave or received. LikhLo works out the balance for you.",
+  "onbPrivacyTitle": "Private and offline",
+  "onbPrivacyBody": "Your records stay on this phone. There is no login, no internet and no ads. LikhLo only keeps records: it does not send, receive or lend money.",
+  "onbBackupNote": "Make a backup now and then. If the phone is lost, records without a backup cannot be recovered.",
+  "next": "Next",
+  "back": "Back",
+  "getStarted": "Get started",
+  "stepOf": "Step {current} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "willGet": "You will get",
+  "willGive": "You will give",
+  "settled": "Settled",
+  "netBalance": "Net balance",
+  "people": "People",
+  "searchPeople": "Search by name or phone",
+  "clearSearch": "Clear search",
+  "filterAll": "All",
+  "filterGet": "Will get",
+  "filterGive": "Will give",
+  "filterSettled": "Settled",
+  "sort": "Sort",
+  "sortRecent": "Latest activity",
+  "sortName": "Name",
+  "sortAmount": "Largest amount",
+  "addPerson": "Add person",
+  "editPerson": "Edit person",
+  "deletePerson": "Delete person",
+  "emptyPeopleTitle": "No one here yet",
+  "emptyPeopleBody": "Add the first person you gave money to or took money from.",
+  "noMatches": "No one matches your search or filter.",
+  "showAll": "Show all",
+  "name": "Name",
+  "phoneOptional": "Phone (optional)",
+  "noteOptional": "Note (optional)",
+  "nameRequired": "Please enter a name",
+  "tooLong": "Too long. Use at most {max} characters.",
+  "@tooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "duplicateName": "You already have someone with this name. Saving will add another.",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "undo": "Undo",
+  "ok": "OK",
+  "share": "Share",
+  "edit": "Edit",
+  "close": "Close",
+  "retry": "Try again",
+  "deletePersonTitle": "Delete {name}?",
+  "@deletePersonTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deletePersonBody": "{count, plural, =0{This person has no entries. This cannot be undone.} =1{This person and 1 entry will be deleted forever. This cannot be undone.} other{This person and all {count} entries will be deleted forever. This cannot be undone.}}",
+  "@deletePersonBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "personDeleted": "{name} deleted",
+  "@personDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personNotFound": "This person no longer exists.",
+  "entryNotFound": "This entry no longer exists.",
+  "iGave": "I gave",
+  "iReceived": "I received",
+  "iGaveHint": "They owe you more",
+  "iReceivedHint": "They owe you less, or you owe them",
+  "amount": "Amount",
+  "date": "Date",
+  "dueDateOptional": "Due date (optional)",
+  "dueDate": "Due date",
+  "noDueDate": "No due date",
+  "clearDueDate": "Remove due date",
+  "addEntry": "Add entry",
+  "editEntry": "Edit entry",
+  "entrySaved": "Entry saved",
+  "entryDeleted": "Entry deleted",
+  "amountEmpty": "Please enter an amount",
+  "amountInvalid": "Enter a number, like 1500 or 1500.50",
+  "amountZero": "Amount must be more than zero",
+  "amountDecimals": "Use at most 2 digits after the point",
+  "amountTooLarge": "This amount is too large",
+  "dueBeforeDate": "Due date cannot be before the entry date",
+  "history": "History",
+  "balance": "Balance",
+  "balanceAfter": "Balance: {side} {amount}",
+  "@balanceAfter": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceAfterSettled": "Balance: settled",
+  "emptyEntriesTitle": "No entries yet",
+  "emptyEntriesBody": "Use the buttons below to write down what you gave or received.",
+  "settleUp": "Settle up",
+  "settleTitle": "Settle up with {name}?",
+  "@settleTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settleBodyGet": "This adds an “I received” entry of {amount} dated today, so the balance becomes zero. It only updates your record; no money is moved.",
+  "@settleBodyGet": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "settleBodyGive": "This adds an “I gave” entry of {amount} dated today, so the balance becomes zero. It only updates your record; no money is moved.",
+  "@settleBodyGive": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "settledDone": "Balance is now settled",
+  "settlementLabel": "Settle up",
+  "dueOn": "Due {date}",
+  "@dueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dueDates": "Due dates",
+  "overdue": "Overdue",
+  "dueToday": "Due today",
+  "dueSoon": "Next 7 days",
+  "dueLater": "Later",
+  "upcoming": "Upcoming",
+  "overdueBy": "{days, plural, =1{1 day overdue} other{{days} days overdue}}",
+  "@overdueBy": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dueIn": "{days, plural, =0{Due today} =1{Due tomorrow} other{Due in {days} days}}",
+  "@dueIn": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "emptyDueTitle": "Nothing is due",
+  "emptyDueBody": "Unpaid entries with a due date will show here.",
+  "dueExplain": "Repayments are counted against the earliest due entry first.",
+  "partOf": "{part} left of {total}",
+  "@partOf": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "reminder": "Reminder",
+  "reminderTitle": "Share a reminder",
+  "reminderHelp": "Change the message if you like. Nothing is sent until you choose an app and send it yourself.",
+  "reminderMessage": "Message",
+  "reminderEmpty": "The message is empty",
+  "reminderGet": "Hello {name},\n\nA friendly reminder: according to my record, {amount} is still to be paid to me. Please pay when it is convenient for you. If your record is different, kindly let me know.\n\nThank you!",
+  "@reminderGet": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderGive": "Hello {name},\n\nAccording to my record, I still have to pay you {amount}. If your record is different, kindly let me know.\n\nThank you!",
+  "@reminderGive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "statement": "PDF statement",
+  "period": "Period",
+  "periodAll": "All time",
+  "periodThisMonth": "This month",
+  "periodLastMonth": "Last month",
+  "periodCustom": "Choose dates",
+  "fromDate": "From",
+  "toDate": "To",
+  "rangeInvalid": "The start date is after the end date.",
+  "createPdf": "Create and share PDF",
+  "creatingPdf": "Creating PDF…",
+  "entriesInPeriod": "{count, plural, =0{No entries in this period} =1{1 entry in this period} other{{count} entries in this period}}",
+  "@entriesInPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statementTitle": "Account statement",
+  "stmtFor": "For",
+  "stmtPhone": "Phone",
+  "stmtPeriod": "Period",
+  "stmtCreated": "Created on",
+  "stmtRange": "{from} – {to}",
+  "@stmtRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "stmtDetails": "Details",
+  "stmtOpening": "Opening balance",
+  "stmtClosing": "Closing balance",
+  "stmtTotals": "Total",
+  "stmtFooter": "Personal record made with LikhLo. Not a bank or legal document.",
+  "pageOf": "Page {page} of {total}",
+  "@pageOf": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "settings": "Settings",
+  "theme": "Theme",
+  "themeSystem": "Same as phone",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "currencySymbol": "Currency symbol",
+  "currencyHelp": "Shown before every amount. Amounts are not converted.",
+  "currencyInvalid": "Enter 1 to {max} characters",
+  "@currencyInvalid": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionGeneral": "General",
+  "sectionSecurity": "Security",
+  "sectionData": "Your data",
+  "sectionInfo": "Information",
+  "pinLock": "PIN lock",
+  "pinOn": "On",
+  "pinOff": "Off",
+  "pinCreate": "Create a PIN",
+  "pinChange": "Change PIN",
+  "pinRemove": "Turn off PIN",
+  "pinWarningTitle": "A forgotten PIN cannot be recovered",
+  "pinWarning": "There is no reset and no one can unlock the app for you. If you forget the PIN, the only way back in is to clear the app’s data, which deletes all your records. Write the PIN down somewhere safe and keep a backup.",
+  "pinUnderstand": "I understand, continue",
+  "pinEnterNew": "Enter a new PIN ({min} to {max} digits)",
+  "@pinEnterNew": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "pinRepeat": "Enter the new PIN again",
+  "pinMismatch": "The PINs did not match. Start again.",
+  "pinEnterCurrent": "Enter your current PIN",
+  "pinEnter": "Enter your PIN",
+  "pinWrong": "Wrong PIN. Try again.",
+  "pinWait": "Too many wrong attempts. Try again in {time}.",
+  "@pinWait": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pinSaved": "PIN lock is on",
+  "pinRemoved": "PIN lock is off",
+  "pinError": "The PIN could not be checked. Close the app and try again.",
+  "pinDigits": "{count, plural, =0{No digits entered} =1{1 digit entered} other{{count} digits entered}}",
+  "@pinDigits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pinBackspace": "Delete last digit",
+  "unlock": "Unlock",
+  "pinLockInfo": "The app locks every time you leave it. Screenshots are also blocked while the PIN is on.",
+  "backupRestore": "Backup and restore",
+  "backupExport": "Save a backup",
+  "backupExportBody": "Creates one file with all people, entries and your currency symbol. You choose where to save it.",
+  "backupUnencrypted": "The backup file is not encrypted. Anyone who gets the file can read all your records, even if you use a PIN. Keep it somewhere private.",
+  "backupSaveFile": "Save backup file",
+  "backupSaved": "Backup saved",
+  "backupImport": "Restore a backup",
+  "backupImportBody": "Choose a LikhLo backup file. You will see what is inside before anything changes.",
+  "backupChooseFile": "Choose backup file",
+  "restorePreviewTitle": "Restore this backup?",
+  "restoreMade": "Backup made",
+  "restorePeople": "People",
+  "restoreEntries": "Entries",
+  "restoreReplaceWarning": "Everything now in the app ({people} people, {entries} entries) will be replaced. This cannot be undone.",
+  "@restoreReplaceWarning": {
+    "placeholders": {
+      "people": {
+        "type": "int"
+      },
+      "entries": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreConfirm": "Replace my data",
+  "restoreDone": "Backup restored",
+  "restoreFailed": "Restore failed. Your existing records were not changed.",
+  "backupErrTooLarge": "This file is too large to be a LikhLo backup.",
+  "backupErrNotJson": "This file cannot be read as a backup.",
+  "backupErrNotLikhLo": "This is not a LikhLo backup file.",
+  "backupErrNewer": "This backup was made by a newer version of LikhLo. Update the app first.",
+  "backupErrDamaged": "This backup file is damaged or was changed, so it was not restored.",
+  "deleteAll": "Delete all data",
+  "deleteAllTitle": "Delete all data?",
+  "deleteAllBody": "All people, entries, settings and the PIN will be deleted from this phone forever. Backup files you saved elsewhere are not deleted.",
+  "deleteAllCheck": "I understand this cannot be undone",
+  "deleteAllConfirm": "Delete everything",
+  "deleteAllDone": "All data deleted",
+  "privacyPolicy": "Privacy policy",
+  "about": "About",
+  "version": "Version {version}",
+  "@version": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutBody": "LikhLo is a simple notebook for money you lent or borrowed. It only keeps records. It is not a bank, wallet or lender, it does not move money or charge interest, and it does not give financial advice.",
+  "developer": "Developer",
+  "contact": "Contact",
+  "licenses": "Open-source licences",
+  "copied": "Copied",
+  "copy": "Copy",
+  "errorGeneric": "Something went wrong. Please try again.",
+  "errorLoad": "Your records could not be loaded.",
+  "loading": "Loading…",
+  "discardTitle": "Discard changes?",
+  "discardBody": "What you typed has not been saved.",
+  "discard": "Discard",
+  "keepEditing": "Keep editing",
+  "call": "Phone",
+  "note": "Note",
+  "moreActions": "More actions",
+  "durationMinutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "@durationMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationSeconds": "{count, plural, =1{1 second} other{{count} seconds}}",
+  "@durationSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stmtGet": "I will get",
+  "stmtGive": "I will give"
+}
