@@ -73,6 +73,7 @@ class _EntryForm extends ConsumerStatefulWidget {
 
 class _EntryFormState extends ConsumerState<_EntryForm> {
   final _form = GlobalKey<FormState>();
+  final _dueKey = GlobalKey();
   late final String _initialAmount = widget.entry == null
       ? ''
       : formatPaisa(widget.entry!.amountPaisa, grouping: false);
@@ -114,7 +115,11 @@ class _EntryFormState extends ConsumerState<_EntryForm> {
   }
 
   Future<void> _save() async {
-    if (!_form.currentState!.validate() || _dueInvalid) return;
+    if (!validateAndReveal(_form.currentState!)) return;
+    if (_dueInvalid) {
+      await Scrollable.ensureVisible(_dueKey.currentContext!, alignment: 0.5);
+      return;
+    }
     final l = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
     final ledger = ref.read(ledgerProvider);
@@ -187,7 +192,11 @@ class _EntryFormState extends ConsumerState<_EntryForm> {
     final currency = ref.watch(settingsProvider.select((s) => s.currency));
     return DiscardGuard(
       dirty: _dirty,
-      child: Scaffold(
+      child: FormScaffold(
+        formKey: _form,
+        onChanged: () => setState(() {}),
+        submitLabel: l.save,
+        onSubmit: _saving ? null : _save,
         appBar: AppBar(
           title: Text(entry == null ? l.addEntry : l.editEntry),
           actions: [
@@ -199,116 +208,101 @@ class _EntryFormState extends ConsumerState<_EntryForm> {
               ),
           ],
         ),
-        body: Form(
-          key: _form,
-          onChanged: () => setState(() {}),
-          child: PageBody(
-            children: [
-              Text(widget.person.name, style: context.text.titleLarge),
-              const SizedBox(height: 12),
-              Card(
-                clipBehavior: Clip.antiAlias,
-                child: RadioGroup<EntryKind>(
-                  groupValue: _kind,
-                  onChanged: (v) => setState(() => _kind = v!),
-                  child: Column(
-                    children: [
-                      RadioListTile(
-                        value: EntryKind.gave,
-                        secondary: const Icon(Icons.arrow_upward),
-                        title: Text(l.iGave),
-                        subtitle: Text(l.iGaveHint),
-                      ),
-                      const Divider(height: 1),
-                      RadioListTile(
-                        value: EntryKind.received,
-                        secondary: const Icon(Icons.arrow_downward),
-                        title: Text(l.iReceived),
-                        subtitle: Text(l.iReceivedHint),
-                      ),
-                    ],
+        children: [
+          Text(widget.person.name, style: context.text.titleLarge),
+          const SizedBox(height: 12),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: RadioGroup<EntryKind>(
+              groupValue: _kind,
+              onChanged: (v) => setState(() => _kind = v!),
+              child: Column(
+                children: [
+                  RadioListTile(
+                    value: EntryKind.gave,
+                    secondary: const Icon(Icons.arrow_upward),
+                    title: Text(l.iGave),
+                    subtitle: Text(l.iGaveHint),
                   ),
-                ),
+                  const Divider(height: 1),
+                  RadioListTile(
+                    value: EntryKind.received,
+                    secondary: const Icon(Icons.arrow_downward),
+                    title: Text(l.iReceived),
+                    subtitle: Text(l.iReceivedHint),
+                  ),
+                ],
               ),
-              const SizedBox(height: 20),
-              TextFormField(
-                key: const ValueKey('entry-amount'),
-                controller: _amount,
-                autofocus: entry == null,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                textDirection: TextDirection.ltr,
-                style: context.text.headlineSmall,
-                decoration: InputDecoration(
-                  labelText: '${l.amount} ($currency)',
-                ),
-                validator: (v) {
-                  final error = parseAmount(v ?? '').error;
-                  return error == null ? null : amountErrorText(l, error);
-                },
-              ),
-              const SizedBox(height: 12),
-              ListTile(
-                key: const ValueKey('entry-date'),
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.today_outlined),
-                title: Text(l.date),
-                subtitle: Text(formatDay(_day, locale)),
-                trailing: const Icon(Icons.edit_outlined),
-                onTap: () async {
-                  final last = _initialDay > _today ? _initialDay : _today;
-                  final d = await _pick(_day, minDay, last);
-                  if (d != null) setState(() => _day = d);
-                },
-              ),
-              ListTile(
-                key: const ValueKey('entry-due'),
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.event_outlined),
-                title: Text(l.dueDateOptional),
-                subtitle: Text(
-                  _dueDay == null
-                      ? l.noDueDate
-                      : _dueInvalid
-                      ? '${formatDay(_dueDay!, locale)}\n${l.dueBeforeDate}'
-                      : formatDay(_dueDay!, locale),
-                  style: _dueInvalid
-                      ? TextStyle(color: context.colors.error)
-                      : null,
-                ),
-                trailing: _dueDay == null
-                    ? const Icon(Icons.edit_outlined)
-                    : IconButton(
-                        tooltip: l.clearDueDate,
-                        icon: const Icon(Icons.close),
-                        onPressed: () => setState(() => _dueDay = null),
-                      ),
-                onTap: () async {
-                  final d = await _pick(_dueDay ?? _today, _day, maxDay);
-                  if (d != null) setState(() => _dueDay = d);
-                },
-              ),
-              const SizedBox(height: 12),
-              TextFormField(
-                key: const ValueKey('entry-note'),
-                controller: _note,
-                minLines: 1,
-                maxLines: 4,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(labelText: l.noteOptional),
-                validator: (v) => (v ?? '').trim().length > maxNoteLength
-                    ? l.tooLong(maxNoteLength)
-                    : null,
-              ),
-              const SizedBox(height: 24),
-              FilledButton(
-                onPressed: _saving ? null : _save,
-                child: Text(l.save),
-              ),
-            ],
+            ),
           ),
-        ),
+          const SizedBox(height: 20),
+          TextFormField(
+            key: const ValueKey('entry-amount'),
+            controller: _amount,
+            autofocus: entry == null,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            textDirection: TextDirection.ltr,
+            style: context.text.headlineSmall,
+            decoration: InputDecoration(labelText: '${l.amount} ($currency)'),
+            validator: (v) {
+              final error = parseAmount(v ?? '').error;
+              return error == null ? null : amountErrorText(l, error);
+            },
+          ),
+          const SizedBox(height: 12),
+          ListTile(
+            key: const ValueKey('entry-date'),
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.today_outlined),
+            title: Text(l.date),
+            subtitle: Text(formatDay(_day, locale)),
+            trailing: const Icon(Icons.edit_outlined),
+            onTap: () async {
+              final last = _initialDay > _today ? _initialDay : _today;
+              final d = await _pick(_day, minDay, last);
+              if (d != null) setState(() => _day = d);
+            },
+          ),
+          ListTile(
+            key: _dueKey,
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.event_outlined),
+            title: Text(l.dueDateOptional),
+            subtitle: Text(
+              _dueDay == null
+                  ? l.noDueDate
+                  : _dueInvalid
+                  ? '${formatDay(_dueDay!, locale)}\n${l.dueBeforeDate}'
+                  : formatDay(_dueDay!, locale),
+              style: _dueInvalid
+                  ? TextStyle(color: context.colors.error)
+                  : null,
+            ),
+            trailing: _dueDay == null
+                ? const Icon(Icons.edit_outlined)
+                : IconButton(
+                    tooltip: l.clearDueDate,
+                    icon: const Icon(Icons.close),
+                    onPressed: () => setState(() => _dueDay = null),
+                  ),
+            onTap: () async {
+              final d = await _pick(_dueDay ?? _today, _day, maxDay);
+              if (d != null) setState(() => _dueDay = d);
+            },
+          ),
+          const SizedBox(height: 12),
+          TextFormField(
+            key: const ValueKey('entry-note'),
+            controller: _note,
+            minLines: 1,
+            maxLines: 4,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(labelText: l.noteOptional),
+            validator: (v) => (v ?? '').trim().length > maxNoteLength
+                ? l.tooLong(maxNoteLength)
+                : null,
+          ),
+        ],
       ),
     );
   }

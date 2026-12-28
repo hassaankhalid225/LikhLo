@@ -60,7 +60,7 @@ class _PersonFormState extends ConsumerState<_PersonForm> {
   }
 
   Future<void> _save() async {
-    if (!_form.currentState!.validate()) return;
+    if (!validateAndReveal(_form.currentState!)) return;
     final messenger = ScaffoldMessenger.of(context);
     final error = context.l10n.errorGeneric;
     final ledger = ref.read(ledgerProvider);
@@ -105,61 +105,54 @@ class _PersonFormState extends ConsumerState<_PersonForm> {
         );
     return DiscardGuard(
       dirty: _dirty,
-      child: Scaffold(
+      child: FormScaffold(
+        formKey: _form,
+        onChanged: () => setState(() {}),
+        submitLabel: l.save,
+        onSubmit: _saving ? null : _save,
         appBar: AppBar(
           title: Text(widget.person == null ? l.addPerson : l.editPerson),
         ),
-        body: Form(
-          key: _form,
-          onChanged: () => setState(() {}),
-          child: PageBody(
-            children: [
-              const SizedBox(height: 8),
-              TextFormField(
-                key: const ValueKey('person-name'),
-                controller: _name,
-                autofocus: widget.person == null,
-                textCapitalization: TextCapitalization.words,
-                textInputAction: TextInputAction.next,
-                decoration: InputDecoration(
-                  labelText: l.name,
-                  helperText: duplicate ? l.duplicateName : null,
-                ),
-                validator: (v) => (v ?? '').trim().isEmpty
-                    ? l.nameRequired
-                    : _limit(v, maxNameLength),
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                key: const ValueKey('person-phone'),
-                controller: _phone,
-                keyboardType: TextInputType.phone,
-                textDirection: TextDirection.ltr,
-                textInputAction: TextInputAction.next,
-                decoration: InputDecoration(labelText: l.phoneOptional),
-                validator: (v) => _limit(v, maxPhoneLength),
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                key: const ValueKey('person-note'),
-                controller: _note,
-                minLines: 2,
-                maxLines: 5,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(
-                  labelText: l.noteOptional,
-                  alignLabelWithHint: true,
-                ),
-                validator: (v) => _limit(v, maxNoteLength),
-              ),
-              const SizedBox(height: 24),
-              FilledButton(
-                onPressed: _saving ? null : _save,
-                child: Text(l.save),
-              ),
-            ],
+        children: [
+          const SizedBox(height: 8),
+          TextFormField(
+            key: const ValueKey('person-name'),
+            controller: _name,
+            autofocus: widget.person == null,
+            textCapitalization: TextCapitalization.words,
+            textInputAction: TextInputAction.next,
+            decoration: InputDecoration(
+              labelText: l.name,
+              helperText: duplicate ? l.duplicateName : null,
+            ),
+            validator: (v) => (v ?? '').trim().isEmpty
+                ? l.nameRequired
+                : _limit(v, maxNameLength),
           ),
-        ),
+          const SizedBox(height: 16),
+          TextFormField(
+            key: const ValueKey('person-phone'),
+            controller: _phone,
+            keyboardType: TextInputType.phone,
+            textDirection: TextDirection.ltr,
+            textInputAction: TextInputAction.next,
+            decoration: InputDecoration(labelText: l.phoneOptional),
+            validator: (v) => _limit(v, maxPhoneLength),
+          ),
+          const SizedBox(height: 16),
+          TextFormField(
+            key: const ValueKey('person-note'),
+            controller: _note,
+            minLines: 2,
+            maxLines: 5,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(
+              labelText: l.noteOptional,
+              alignLabelWithHint: true,
+            ),
+            validator: (v) => _limit(v, maxNoteLength),
+          ),
+        ],
       ),
     );
   }

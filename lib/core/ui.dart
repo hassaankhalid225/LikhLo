@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -201,6 +203,95 @@ class PageBody extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// A form screen. The button stays above the keyboard and below messages, and
+/// every field stays built while off screen, because a [Form] only checks
+/// built fields.
+class FormScaffold extends StatelessWidget {
+  const FormScaffold({
+    super.key,
+    required this.appBar,
+    required this.formKey,
+    required this.onChanged,
+    required this.submitLabel,
+    required this.onSubmit,
+    required this.children,
+  });
+  final PreferredSizeWidget appBar;
+  final GlobalKey<FormState> formKey;
+  final VoidCallback onChanged;
+  final String submitLabel;
+  final VoidCallback? onSubmit;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final keyboard = MediaQuery.viewInsetsOf(context).bottom;
+    // In landscape with the keyboard open there is no room to spare, so the
+    // button scrolls with the fields.
+    final pinned = MediaQuery.sizeOf(context).height - keyboard >= 340;
+    final button = FilledButton(onPressed: onSubmit, child: Text(submitLabel));
+    Widget centered(Widget child, {double? heightFactor}) => Align(
+      alignment: Alignment.topCenter,
+      heightFactor: heightFactor,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 640),
+        child: child,
+      ),
+    );
+    return Scaffold(
+      appBar: appBar,
+      body: Form(
+        key: formKey,
+        onChanged: onChanged,
+        child: SafeArea(
+          top: false,
+          child: centered(
+            SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ...children,
+                  if (!pinned) ...[const SizedBox(height: 24), button],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+      bottomNavigationBar: pinned
+          ? Padding(
+              padding: EdgeInsets.only(bottom: keyboard),
+              child: SafeArea(
+                top: false,
+                child: centered(
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                    child: SizedBox(width: double.infinity, child: button),
+                  ),
+                  heightFactor: 1,
+                ),
+              ),
+            )
+          : null,
+    );
+  }
+}
+
+/// Checks the form and scrolls to the first field with an error.
+bool validateAndReveal(FormState form) {
+  final invalid = form.validateGranularly();
+  if (invalid.isEmpty) return true;
+  unawaited(
+    Scrollable.ensureVisible(
+      invalid.first.context,
+      alignment: 0.2,
+      duration: const Duration(milliseconds: 200),
+    ),
+  );
+  return false;
 }
 
 class Notice extends StatelessWidget {
