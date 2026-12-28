@@ -644,7 +644,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String restoreReplaceWarning(int people, int entries) {
-    return 'Everything now in the app ($people people, $entries entries) will be replaced. This cannot be undone.';
+    String _temp0 = intl.Intl.pluralLogic(
+      people,
+      locale: localeName,
+      other: '$people people',
+      one: '1 person',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      entries,
+      locale: localeName,
+      other: '$entries entries',
+      one: '1 entry',
+    );
+    return 'Everything now in the app ($_temp0, $_temp1) will be replaced. This cannot be undone.';
   }
 
   @override

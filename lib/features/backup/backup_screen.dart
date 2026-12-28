@@ -182,7 +182,12 @@ class RestorePreview extends StatelessWidget {
         children: [
           Expanded(child: Text(label)),
           const SizedBox(width: 12),
-          Flexible(child: value),
+          Flexible(
+            child: Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: value,
+            ),
+          ),
         ],
       ),
     );

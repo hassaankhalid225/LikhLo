@@ -357,7 +357,7 @@
   "restoreMade": "Backup made",
   "restorePeople": "People",
   "restoreEntries": "Entries",
-  "restoreReplaceWarning": "Everything now in the app ({people} people, {entries} entries) will be replaced. This cannot be undone.",
+  "restoreReplaceWarning": "Everything now in the app ({people, plural, =1{1 person} other{{people} people}}, {entries, plural, =1{1 entry} other{{entries} entries}}) will be replaced. This cannot be undone.",
   "@restoreReplaceWarning": {
     "placeholders": {
       "people": {

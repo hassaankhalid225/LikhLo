@@ -1168,7 +1168,7 @@ abstract class AppLocalizations {
   /// No description provided for @restoreReplaceWarning.
   ///
   /// In en, this message translates to:
-  /// **'Everything now in the app ({people} people, {entries} entries) will be replaced. This cannot be undone.'**
+  /// **'Everything now in the app ({people, plural, =1{1 person} other{{people} people}}, {entries, plural, =1{1 entry} other{{entries} entries}}) will be replaced. This cannot be undone.'**
   String restoreReplaceWarning(int people, int entries);
 
   /// No description provided for @restoreConfirm.

@@ -277,7 +277,7 @@ void main() {
       tester,
       () => find.text('Restore this backup?').evaluate().isNotEmpty,
     );
-    expect(find.textContaining('2 people, 1 entries'), findsOneWidget);
+    expect(find.textContaining('2 people, 1 entry'), findsOneWidget);
     await tapText(tester, 'Cancel');
     expect(await app.ledger.getPeople(), hasLength(2));
 
