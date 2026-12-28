@@ -8,13 +8,15 @@ if [[ -e upload-keystore.jks || -e key.properties ]]; then
   exit 1
 fi
 umask 077
-KS_PASS="$(head -c 64 /dev/urandom | LC_ALL=C tr -dc 'A-Za-z0-9' | head -c 32)"
-[[ ${#KS_PASS} -ge 24 ]] || { echo "Could not make a password" >&2; exit 1; }
+# 512 random bytes leave well over 32 letters and digits after filtering.
+KS_PASS="$(head -c 512 /dev/urandom | LC_ALL=C tr -dc 'A-Za-z0-9')"
+KS_PASS="${KS_PASS:0:32}"
+[[ ${#KS_PASS} -eq 32 ]] || { echo "Could not make a password" >&2; exit 1; }
 export KS_PASS
 keytool -genkeypair -keystore upload-keystore.jks -storetype PKCS12 \
   -alias upload -keyalg RSA -keysize 4096 -validity 10950 \
   -storepass:env KS_PASS -keypass:env KS_PASS \
-  -dname "CN=Hassaan Khalid, O=Hassaan Khalid, C=PK" 2>/dev/null
+  -dname "CN=Hassaan Khalid, O=Hassaan Khalid, C=PK"
 cat > key.properties <<EOF
 storeFile=upload-keystore.jks
 storePassword=$KS_PASS
